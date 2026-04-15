@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>슬룸 마케팅3팀 · 2026년 4월 3주차 주간보고</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #f5f0e8;
+  --surface:    #fdfaf4;
+  --surface2:   #ede8de;
+  --border:     rgba(100,80,50,0.12);
+  --border2:    rgba(100,80,50,0.22);
+  --text:       #2c2416;
+  --text-muted: #7a6a50;
+  --text-dim:   #a09070;
+  --pillow:     #5c4fd6;
+  --pillow-bg:  rgba(92,79,214,0.08);
+  --green:      #1e9e6a;
+  --green-bg:   rgba(30,158,106,0.09);
+  --red:        #d94040;
+  --red-bg:     rgba(217,64,64,0.08);
+  --yellow:     #b87c00;
+  --yellow-bg:  rgba(184,124,0,0.08);
+  --accent:     #4a6cf7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; font-size: 14px; line-height: 1.6; }
+
+.report-header {
+  background: linear-gradient(135deg, #1e1640 0%, #2d1f6e 60%, #3d2a8a 100%);
+  padding: 40px 60px 34px;
+  position: relative; overflow: hidden;
+}
+.report-header::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% 50%, rgba(92,79,214,0.3) 0%, transparent 60%);
+}
+.header-inner { position: relative; z-index: 1; }
+.session-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px; padding: 5px 14px; margin-bottom: 14px;
+  font-size: 11.5px; font-weight: 700; color: rgba(255,255,255,0.85);
+  letter-spacing: 0.08em; text-transform: uppercase; font-family: 'DM Mono', monospace;
+}
+.session-badge span { color: #a78bfa; }
+.header-title { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 6px; }
+.header-title em { color: #a78bfa; font-style: normal; }
+.header-meta { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.header-meta-item { font-size: 12px; color: rgba(255,255,255,0.55); font-family: 'DM Mono', monospace; }
+.header-meta-item strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+.week-badge {
+  background: rgba(167,139,250,0.2); border: 1px solid rgba(167,139,250,0.4);
+  border-radius: 6px; padding: 3px 12px;
+  font-size: 12px; font-weight: 700; color: #c4b5fd; font-family: 'DM Mono', monospace;
+}
+
+.page-body { display: flex; align-items: flex-start; max-width: 1400px; margin: 0 auto; padding: 0 20px; position: relative; }
+
+.toc { position: sticky; top: 24px; width: 200px; min-width: 200px; margin-top: 32px; margin-right: 28px; flex-shrink: 0; align-self: flex-start; }
+.toc-inner { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 14px; }
+.toc-title { font-size: 10px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: .1em; font-family: 'DM Mono', monospace; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.toc-session { margin-bottom: 10px; }
+.toc-session-label { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-muted); letter-spacing: .04em; margin-bottom: 5px; padding: 5px 8px; border-radius: 6px; cursor: pointer; transition: background .15s; }
+.toc-session-label:hover { background: var(--surface2); }
+.toc-session-label .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.toc-item { display: flex; align-items: center; gap: 6px; padding: 5px 8px 5px 20px; font-size: 11.5px; color: var(--text-muted); border-radius: 6px; cursor: pointer; transition: all .15s; text-decoration: none; line-height: 1.3; }
+.toc-item:hover { background: var(--pillow-bg); color: var(--pillow); }
+.toc-item.active { background: var(--pillow-bg); color: var(--pillow); font-weight: 600; }
+.toc-item .toc-num { font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--text-dim); flex-shrink: 0; }
+
+.main-content { flex: 1; min-width: 0; padding: 36px 0 80px; }
+
+@media(max-width:900px) { .toc { display: none; } .page-body { padding: 0; } .main-content { padding: 20px 16px 60px; } }
+
+.section { margin-bottom: 52px; animation: fadeUp 0.45s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 13px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--pillow); letter-spacing: .1em; background: var(--pillow-bg); border: 1px solid rgba(92,79,214,0.2); border-radius: 6px; padding: 3px 8px; }
+.section-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.sub-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; font-family: 'DM Mono', monospace; margin: 18px 0 10px; }
+
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+thead tr { background: var(--surface2); }
+th { padding: 9px 12px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(92,79,214,0.02); }
+.tr-total td { background: var(--surface2); font-weight: 700; font-size: 11.5px; }
+.g { color: var(--green); }
+.r { color: var(--red); }
+.y { color: var(--yellow); }
+td.num { font-family: 'DM Mono', monospace; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.badge-green  { background: var(--green-bg);  color: var(--green); }
+.badge-red    { background: var(--red-bg);    color: var(--red); }
+.badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+.badge-pillow { background: var(--pillow-bg); color: var(--pillow); }
+
+.insight-list { display: flex; flex-direction: column; gap: 8px; }
+.insight-item { display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px; border-left: 3px solid var(--ic, var(--pillow)); }
+.ii { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.insight-item > div > strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.insight-sub p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.insight-sub ul { font-size: 12px; color: var(--text-muted); margin-top: 4px; padding-left: 16px; }
+.insight-sub li { margin-bottom: 2px; }
+
+.notice-box { background: var(--pillow-bg); border: 1px solid rgba(92,79,214,0.2); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+.notice-box strong { font-weight: 500; }
+
+.session-divider { margin: 52px 0 28px; padding: 28px 32px 24px; background: linear-gradient(135deg, #1e1640 0%, #2d1f6e 60%, #3d2a8a 100%); border-radius: 16px; position: relative; overflow: hidden; }
+.session-divider::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(92,79,214,0.3) 0%, transparent 60%); }
+.session-divider-inner { position: relative; z-index: 1; }
+.session-divider-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 12px; margin-bottom: 10px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; font-family: 'DM Mono', monospace; }
+.session-divider-badge span { color: #a78bfa; }
+.session-divider-title { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 5px; }
+.session-divider-title em { color: #a78bfa; font-style: normal; }
+.session-divider-desc { font-size: 12.5px; color: rgba(255,255,255,0.55); }
+.session-divider-desc strong { color: rgba(255,255,255,0.8); }
+
+.checklist { display: flex; flex-direction: column; gap: 6px; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; padding: 9px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; }
+.check-row.done   { border-left: 3px solid var(--green); }
+.check-row.doing  { border-left: 3px solid var(--yellow); }
+.check-row.todo   { border-left: 3px solid var(--border2); }
+.check-icon { font-size: 14px; flex-shrink: 0; margin-top: 2px; }
+.check-label { flex: 1; font-weight: 500; }
+.check-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.check-date { font-size: 11px; color: var(--text-dim); font-family: 'DM Mono', monospace; white-space: nowrap; margin-top: 2px; }
+
+.cr-status-select {
+  appearance: none; -webkit-appearance: none;
+  border: 1.5px solid; border-radius: 20px;
+  padding: 2px 22px 2px 9px; font-size: 11px; font-weight: 700;
+  font-family: 'Noto Sans KR', sans-serif; cursor: pointer;
+  background-repeat: no-repeat; background-position: right 7px center; background-size: 9px;
+  transition: all .15s; outline: none; flex-shrink: 0; margin-top: 2px;
+}
+.cr-status-select.s-todo  { background-color: var(--surface2); border-color: var(--border2); color: var(--text-muted); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0l4.5 6 4.5-6z' fill='%23a09070'/%3E%3C/svg%3E"); }
+.cr-status-select.s-doing { background-color: rgba(184,124,0,0.08); border-color: rgba(184,124,0,0.3); color: var(--yellow); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0l4.5 6 4.5-6z' fill='%23b87c00'/%3E%3C/svg%3E"); }
+.cr-status-select.s-done  { background-color: rgba(30,158,106,0.08); border-color: rgba(30,158,106,0.3); color: var(--green); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0l4.5 6 4.5-6z' fill='%231e9e6a'/%3E%3C/svg%3E"); }
+
+.kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 18px 16px; position: relative; overflow: hidden; }
+.kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--kpi-color, var(--pillow)); border-radius: 12px 12px 0 0; }
+.kpi-label { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 7px; font-family: 'DM Mono', monospace; }
+.kpi-value { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 5px; font-family: 'DM Mono', monospace; }
+.kpi-sub { font-size: 11.5px; color: var(--text-muted); }
+
+.inner-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; }
+.inner-block-title { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: .07em; font-family: 'DM Mono', monospace; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+
+#edit-toggle {
+  position: fixed; bottom: 28px; left: 28px; z-index: 999;
+  padding: 10px 18px; border-radius: 50px;
+  border: 1.5px solid var(--border2); background: var(--surface);
+  color: var(--text-muted); font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08); transition: all .2s;
+}
+#edit-toggle:hover { border-color: var(--pillow); color: var(--pillow); }
+#edit-toggle.on  { background: var(--pillow-bg); border-color: var(--pillow); color: var(--pillow); }
+
+#save-btn {
+  position: fixed; bottom: 28px; left: 140px; z-index: 999;
+  padding: 10px 18px; border-radius: 50px; border: none;
+  background: #1e9e6a; color: #fff;
+  font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,0.12); transition: all .2s;
+}
+#save-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+#save-toast {
+  position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
+  background: #2c2416; color: #fff; font-size: 12.5px; font-weight: 600;
+  padding: 8px 20px; border-radius: 50px; z-index: 1000;
+  white-space: nowrap; display: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+[contenteditable="true"] { outline: 1.5px dashed rgba(92,79,214,0.35); border-radius: 3px; cursor: text; transition: outline .15s; }
+[contenteditable="true"]:focus { outline: 2px solid var(--pillow); background: rgba(92,79,214,0.04); }
+
+tr.tr-highlight td { background: rgba(30,158,106,0.05); }
+tr.tr-highlight td:first-child { border-left: 3px solid var(--green); padding-left: 9px; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="report-header">
+  <div class="header-inner">
+    <div class="session-badge">슬룸 <span>·</span> 마케팅3팀</div>
+    <div class="header-title">마케팅3팀 <em>2026년 4월 3주차</em> 주간 보고</div>
+    <div class="header-meta">
+      <div class="header-meta-item"><strong>보고일</strong> 2026.04.15 (수)</div>
+      <div class="header-meta-item"><strong>작성팀</strong> 마케팅3팀</div>
+      <div class="week-badge">26년 4월 3W</div>
+    </div>
+  </div>
+</div>
+
+<div class="page-body">
+
+<!-- ══ TOC ══ -->
+<nav class="toc" id="toc">
+  <div class="toc-inner">
+    <div class="toc-title">목 차</div>
+    <div class="toc-session">
+      <div class="toc-session-label">
+        <span class="dot" style="background:var(--pillow)"></span> 팀 전체
+      </div>
+      <a class="toc-item active" onclick="document.querySelector('#sec-01').scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="toc-num">01</span> 현황 요약
+      </a>
+    </div>
+    <div class="toc-session">
+      <div class="toc-session-label">
+        <span class="dot" style="background:var(--accent)"></span> 발편한케어
+      </div>
+      <a class="toc-item" onclick="document.querySelector('#sec-02').scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="toc-num">02</span> 현황 &amp; 액션플랜
+      </a>
+    </div>
+    <div class="toc-session">
+      <div class="toc-session-label">
+        <span class="dot" style="background:var(--red)"></span> 허리편한케어
+      </div>
+      <a class="toc-item" onclick="document.querySelector('#sec-03').scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="toc-num">03</span> 문제점 &amp; 개선방향
+      </a>
+    </div>
+    <div class="toc-session">
+      <div class="toc-session-label">
+        <span class="dot" style="background:#9333ea"></span> 골반마사지기
+      </div>
+      <a class="toc-item" onclick="document.querySelector('#sec-04').scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="toc-num">04</span> 런칭 준비 현황
+      </a>
+    </div>
+    <div class="toc-session">
+      <div class="toc-session-label">
+        <span class="dot" style="background:var(--yellow)"></span> 기타
+      </div>
+      <a class="toc-item" onclick="document.querySelector('#sec-05').scrollIntoView({behavior:'smooth',block:'start'})">
+        <span class="toc-num">05</span> 애로사항 &amp; 추가 회의
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<div class="main-content">
+
+<!-- ══════════════════════════════════════ -->
+<!-- SECTION 01 · 현황 요약               -->
+<!-- ══════════════════════════════════════ -->
+<span id="sec-01"></span>
+<div class="section" style="margin-top:0">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">현황 요약 (발편한케어 · 허리편한케어 · 골반마사지기)</span>
+  </div>
+
+  <div class="notice-box">💡 4월 3주차 기준 (2026.04.15). 골반마사지기는 런칭 전으로 매출 데이터 없음.</div>
+
+  <div class="sub-label">4월 월간 목표 달성 현황 (3주차 기준)</div>
+  <div class="table-wrap" style="margin-bottom:16px">
+    <table>
+      <thead>
+        <tr>
+          <th>제품</th>
+          <th>매출 달성률 (종합)</th>
+          <th style="min-width:160px">달성 현황</th>
+          <th>자사몰 달성률</th>
+          <th>공헌이익</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-size:11px;color:var(--accent)">발편한케어</td>
+          <td class="num y">26%</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="flex:1;background:var(--surface2);border-radius:100px;height:6px;overflow:hidden;min-width:80px"><div style="width:26%;height:100%;background:var(--accent);border-radius:100px"></div></div>
+              <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--yellow);white-space:nowrap">26%</span>
+            </div>
+          </td>
+          <td class="num y">31.5%</td>
+          <td><span class="badge badge-green">문제없음</span></td>
+          <td style="font-size:11px;color:var(--text-muted)">ROAS 양호 · 증액 예정</td>
+        </tr>
+        <tr>
+          <td style="font-size:11px;color:var(--red)">허리편한케어</td>
+          <td class="num r">21.7%</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="flex:1;background:var(--surface2);border-radius:100px;height:6px;overflow:hidden;min-width:80px"><div style="width:21.7%;height:100%;background:var(--red);border-radius:100px"></div></div>
+              <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--red);white-space:nowrap">21.7%</span>
+            </div>
+          </td>
+          <td class="num r">26.2%</td>
+          <td><span class="badge badge-red">-3.8%</span></td>
+          <td style="font-size:11px;color:var(--text-muted)">V1+V2→V1단독 전환 진행</td>
+        </tr>
+        <tr>
+          <td style="font-size:11px;color:#9333ea">골반마사지기</td>
+          <td style="color:var(--text-dim);font-size:11px">런칭 전</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div style="flex:1;background:var(--surface2);border-radius:100px;height:6px;overflow:hidden;min-width:80px"><div style="width:0%;height:100%;background:#9333ea;border-radius:100px"></div></div>
+              <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--text-dim);white-space:nowrap">— 런칭 준비 중</span>
+            </div>
+          </td>
+          <td style="color:var(--text-dim);font-size:11px">—</td>
+          <td style="color:var(--text-dim);font-size:11px">—</td>
+          <td style="font-size:11px;color:var(--text-muted)">콘텐츠 · 상세페이지 준비</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SESSION · 발편한케어                 -->
+<!-- ══════════════════════════════════════ -->
+<div class="session-divider" style="background: linear-gradient(135deg, #12234a 0%, #1a3580 60%, #2546a8 100%);">
+  <div class="session-divider-inner">
+    <div class="session-divider-badge" style="background:rgba(74,108,247,0.2); border-color:rgba(74,108,247,0.4)">제품 현황 <span style="color:#93c5fd">·</span> <span style="color:#93c5fd">발편한케어</span></div>
+    <div class="session-divider-title" style="color:#fff">발편한케어 <em style="color:#93c5fd">현황 &amp; 액션플랜</em></div>
+    <div class="session-divider-desc">공헌이익 정상 · ROAS 양호 · 증액 및 콘텐츠 디벨롭 진행</div>
+  </div>
+</div>
+
+<span id="sec-02"></span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">발편한케어 현황 &amp; 액션플랜</span>
+  </div>
+
+  <div class="kpi-grid-3">
+    <div class="kpi-card" style="--kpi-color:var(--yellow)">
+      <div class="kpi-label">매출 달성 (종합)</div>
+      <div class="kpi-value y">26%</div>
+      <div class="kpi-sub">4월 월간 목표 대비</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--yellow)">
+      <div class="kpi-label">매출 달성 (자사몰)</div>
+      <div class="kpi-value y">31.5%</div>
+      <div class="kpi-sub">자사몰 기준</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--green)">
+      <div class="kpi-label">공헌이익</div>
+      <div class="kpi-value g">정상</div>
+      <div class="kpi-sub">문제없음</div>
+    </div>
+  </div>
+
+  <div class="sub-label">전주 주요 액션</div>
+  <div class="checklist">
+    <div class="check-row done" id="cr-b01">
+      <span class="check-icon">✅</span>
+      <div style="flex:1">
+        <div class="check-label">광고 세팅 개선</div>
+        <div class="check-sub">과거 콘텐츠 재활용 중심 세팅 개선 완료</div>
+      </div>
+      <select class="cr-status-select s-done" onchange="updateCheckRow('cr-b01',this.value)"><option value="todo">예정</option><option value="doing">진행 중</option><option value="done" selected>완료</option></select>
+    </div>
+    <div class="check-row done" id="cr-b02">
+      <span class="check-icon">✅</span>
+      <div style="flex:1">
+        <div class="check-label">과거 콘텐츠 재활용</div>
+        <div class="check-sub">고효율 소재 선별 후 리프레시 진행</div>
+      </div>
+      <select class="cr-status-select s-done" onchange="updateCheckRow('cr-b02',this.value)"><option value="todo">예정</option><option value="doing">진행 중</option><option value="done" selected>완료</option></select>
+    </div>
+  </div>
+
+  <div class="sub-label">액션플랜</div>
+  <div class="insight-list">
+    <div class="insight-item" style="--ic:var(--green)">
+      <span class="ii">📈</span>
+      <div>
+        <strong>광고비 증액 — ROAS 양호 확인</strong>
+        <div class="insight-sub"><ul>
+          <li>현재 ROAS 성과 좋음 · 증액 진행 예정</li>
+          <li>증액과 동시에 과거 콘텐츠 재활용 + 신규 콘텐츠 디벨롭 병행</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--pillow)">
+      <span class="ii">🔄</span>
+      <div>
+        <strong>V1/V2 페이지 전환 전략 — 소프트 랜딩</strong>
+        <div class="insight-sub"><ul>
+          <li>V2로 매출·성과 우선 달성</li>
+          <li>V1+V2 혼용 페이지 → V1 단독 페이지로 광고비 이전 (소프트 랜딩)</li>
+          <li>V1 단독 페이지 테스트 별도 병행</li>
+          <li>V1+V2 혼용 페이지 개선 방향 → 새로운 시도 의견은 희재님과 논의 후 결정</li>
+          <li>네이밍·명칭 개선 관련 → CX팀 감수</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-label">4월 콘텐츠 계획</div>
+  <div class="inner-block">
+    <div class="inner-block-title">4월 목표 수량 · 20건 + α</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:8px;font-family:'DM Mono',monospace">3주차</div>
+        <div class="checklist" style="gap:4px">
+          <div class="check-row doing" id="cr-b03">
+            <span class="check-icon">🔄</span>
+            <div style="flex:1">
+              <div class="check-label">가영님 VI 소재</div>
+              <div class="check-sub">5건</div>
+            </div>
+            <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-b03',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+          </div>
+          <div class="check-row doing" id="cr-b04">
+            <span class="check-icon">🔄</span>
+            <div style="flex:1">
+              <div class="check-label">연님 여행 후킹베리</div>
+              <div class="check-sub">3건</div>
+            </div>
+            <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-b04',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+          </div>
+          <div class="check-row doing" id="cr-b05">
+            <span class="check-icon">🔄</span>
+            <div style="flex:1">
+              <div class="check-label">추가 소재 (α)</div>
+              <div class="check-sub">3주차 총 8건+α 목표</div>
+            </div>
+            <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-b05',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:8px;font-family:'DM Mono',monospace">4주차</div>
+        <div class="checklist" style="gap:4px">
+          <div class="check-row todo" id="cr-b06">
+            <span class="check-icon">⏳</span>
+            <div style="flex:1">
+              <div class="check-label">4주차 콘텐츠 계획</div>
+              <div class="check-sub">미정 — 추후 확정</div>
+            </div>
+            <select class="cr-status-select s-todo" onchange="updateCheckRow('cr-b06',this.value)"><option value="todo" selected>예정</option><option value="doing">진행 중</option><option value="done">완료</option></select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:11.5px;font-weight:600;color:var(--text-muted);margin-bottom:6px;font-family:'DM Mono',monospace">4월 콘텐츠 방향성</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--accent);margin-top:2px">→</span><span>신규 촬영 소스 (남성 러닝) 활용 VI 소재 제작</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--accent);margin-top:2px">→</span><span>과거 고효율 소재 풀 확장 후 다양하게 리프레시하는 디벨롭 전략 진행</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--accent);margin-top:2px">→</span><span>디벨롭 이력 거의 없던 과거 고효율 소재 선정하여 신규 집행</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SESSION · 허리편한케어              -->
+<!-- ══════════════════════════════════════ -->
+<div class="session-divider" style="background: linear-gradient(135deg, #3a0a0a 0%, #7a1414 60%, #a01e1e 100%);">
+  <div class="session-divider-inner">
+    <div class="session-divider-badge" style="background:rgba(217,64,64,0.2); border-color:rgba(217,64,64,0.4)">제품 현황 <span style="color:#fca5a5">·</span> <span style="color:#fca5a5">허리편한케어</span></div>
+    <div class="session-divider-title" style="color:#fff">허리편한케어 <em style="color:#fca5a5">문제점 &amp; 개선방향</em></div>
+    <div class="session-divider-desc">공헌이익 <strong>-3.8%</strong> · V1+V2 혼용→V1 단독 전환 · 수치 정상화 목표</div>
+  </div>
+</div>
+
+<span id="sec-03"></span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">허리편한케어 문제점 &amp; 개선방향</span>
+  </div>
+
+  <div class="kpi-grid-3">
+    <div class="kpi-card" style="--kpi-color:var(--red)">
+      <div class="kpi-label">매출 달성 (종합)</div>
+      <div class="kpi-value r">21.7%</div>
+      <div class="kpi-sub">4월 월간 목표 대비</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--red)">
+      <div class="kpi-label">매출 달성 (자사몰)</div>
+      <div class="kpi-value r">26.2%</div>
+      <div class="kpi-sub">자사몰 기준</div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:var(--red)">
+      <div class="kpi-label">공헌이익</div>
+      <div class="kpi-value r">-3.8%</div>
+      <div class="kpi-sub">적자 상태</div>
+    </div>
+  </div>
+
+  <div class="sub-label">문제 사항</div>
+  <div class="insight-list">
+    <div class="insight-item" style="--ic:var(--red)">
+      <span class="ii">⚠️</span>
+      <div>
+        <strong>구매율 하락 — V1 → V1+V2 혼용 페이지 변경 이후</strong>
+        <div class="insight-sub"><ul>
+          <li>V1 단독 → V1+V2 혼용 페이지 전환 후 동일 기간 대비 구매율 하락 확인</li>
+          <li>V1 광고비 증액 + V2 광고비 감액으로 즉시 대응 중</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--yellow)">
+      <span class="ii">📊</span>
+      <div>
+        <strong>키성장 상세페이지 — 구매율 0.04%, 중단 결정</strong>
+        <div class="insight-sub"><ul>
+          <li>3일 진행 · 방문자 2,284명 · 구매율 0.04%</li>
+          <li>광고 지표는 양호: CTR 10.78% (평균 3.64%) / CPC 133원 (평균 486원)</li>
+          <li>→ 상세페이지 중단 및 개선 준비 / 광고는 다른 랜딩 페이지로 변경</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-label">수치 정상화 액션플랜</div>
+  <div class="checklist">
+    <div class="check-row doing" id="cr-h01">
+      <span class="check-icon">🔄</span>
+      <div style="flex:1">
+        <div class="check-label">V1+V2 혼용 → V1 단독 페이지 전환</div>
+        <div class="check-sub">기존 광고 학습 붕괴 대응 · 광고 세팅 개선 진행 중</div>
+      </div>
+      <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-h01',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+    </div>
+    <div class="check-row todo" id="cr-h02">
+      <span class="check-icon">⏳</span>
+      <div style="flex:1">
+        <div class="check-label">V2 증액</div>
+        <div class="check-sub">4월 초 양호했던 지표 수준으로 복구 · 세팅 예정</div>
+      </div>
+      <select class="cr-status-select s-todo" onchange="updateCheckRow('cr-h02',this.value)"><option value="todo" selected>예정</option><option value="doing">진행 중</option><option value="done">완료</option></select>
+    </div>
+    <div class="check-row doing" id="cr-h03">
+      <span class="check-icon">🔄</span>
+      <div style="flex:1">
+        <div class="check-label">키성장 상세페이지 중단 및 랜딩 변경</div>
+        <div class="check-sub">개선 준비 병행 / 광고는 다른 랜딩으로 그대로 유지</div>
+      </div>
+      <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-h03',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+    </div>
+  </div>
+
+  <div class="sub-label">4월 콘텐츠 계획</div>
+  <div class="inner-block">
+    <div class="inner-block-title">4월 완료 수량 · 11건 + α</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--red);margin-top:2px">→</span><span>신규 촬영 소스 (남성 허리) 활용 VI 소재 제작</span></div>
+      <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--red);margin-top:2px">→</span><span>3팀 소재 분석 인사이트 유의미하게 받아들여 즉시 반영</span></div>
+      <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--red);margin-top:2px">→</span><span>전문의 소스 관련 2팀 인사이트 반영</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SESSION · 골반마사지기              -->
+<!-- ══════════════════════════════════════ -->
+<div class="session-divider" style="background: linear-gradient(135deg, #1e0a40 0%, #3d1580 60%, #5c1ea8 100%);">
+  <div class="session-divider-inner">
+    <div class="session-divider-badge" style="background:rgba(147,51,234,0.2); border-color:rgba(147,51,234,0.4)">신규 런칭 준비 <span style="color:#d8b4fe">·</span> <span style="color:#d8b4fe">골반마사지기</span></div>
+    <div class="session-divider-title" style="color:#fff">골반마사지기 <em style="color:#d8b4fe">런칭 준비 현황</em></div>
+    <div class="session-divider-desc">상세페이지 · 콘텐츠 · 산후조리원 소스 수급 · 촬영 준비</div>
+  </div>
+</div>
+
+<span id="sec-04"></span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">골반마사지기 런칭 준비 현황</span>
+  </div>
+
+  <div class="sub-label">상세페이지 현황</div>
+  <div class="checklist">
+    <div class="check-row done" id="cr-g01">
+      <span class="check-icon">✅</span>
+      <div style="flex:1">
+        <div class="check-label">골반 교정 상세페이지</div>
+        <div class="check-sub">제작 정리 완료</div>
+      </div>
+      <select class="cr-status-select s-done" onchange="updateCheckRow('cr-g01',this.value)"><option value="todo">예정</option><option value="doing">진행 중</option><option value="done" selected>완료</option></select>
+    </div>
+    <div class="check-row doing" id="cr-g02">
+      <span class="check-icon">🔄</span>
+      <div style="flex:1">
+        <div class="check-label">산후 조리 상세페이지</div>
+        <div class="check-sub">조리원·전문의 관련 이슈 조율 중</div>
+      </div>
+      <select class="cr-status-select s-doing" onchange="updateCheckRow('cr-g02',this.value)"><option value="todo">예정</option><option value="doing" selected>진행 중</option><option value="done">완료</option></select>
+    </div>
+  </div>
+
+  <div class="sub-label">콘텐츠 준비 계획 (런칭 전 목표)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="background:linear-gradient(135deg,rgba(147,51,234,0.1),rgba(147,51,234,0.04));border-bottom:1px solid var(--border);padding:12px 16px">
+        <div style="font-size:10px;font-weight:600;color:#9333ea;font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:3px">VIDEO · 영상</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">최소 30개 목표</div>
+      </div>
+      <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">①</span><span>고효율 소재 벤치마킹: 2개 → 베리에이션 8개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">②</span><span>자가 진단 테스트: 2개 → 베리에이션 10개 (소스 수급 조건)</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">③</span><span>골반 교정/통증 스트레칭: 2개 → 베리에이션 6개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">④</span><span>산후 회복 스토리: 2개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">⑤</span><span>산후 선물 콘텐츠: 2개</span></div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="background:linear-gradient(135deg,rgba(147,51,234,0.1),rgba(147,51,234,0.04));border-bottom:1px solid var(--border);padding:12px 16px">
+        <div style="font-size:10px;font-weight:600;color:#9333ea;font-family:'DM Mono',monospace;letter-spacing:.08em;margin-bottom:3px">IMAGE · 이미지</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">최소 45개 목표</div>
+      </div>
+      <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">①</span><span>골반 및 신체 병명: 3개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">②</span><span>골반 교정: 2개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">③</span><span>산후 관리: 3개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">④</span><span>고효율 소재 벤치마킹: 3개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">⑤</span><span>신제품 런칭: 2개</span></div>
+        <div style="font-size:11.5px;display:flex;align-items:flex-start;gap:6px"><span style="color:#9333ea;margin-top:1px">⑥</span><span>할인 관련: 2개</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-label">산후조리원 소스 수급</div>
+  <div class="insight-list">
+    <div class="insight-item" style="--ic:var(--green)">
+      <span class="ii">🏥</span>
+      <div>
+        <strong>건강구조대 — 금요일 확정 예정 (가능성 90%)</strong>
+        <div class="insight-sub"><ul>
+          <li>비용: 360만원 / 영상 소스 확보 우선 · 입점은 후순위</li>
+          <li>병원 미등장 조건 / 촬영 영상 컷 편집만 가능 (추가 편집 활용 불가)</li>
+          <li>필요 장면 리스트: PDP용 (민경님) + 소스 (보람님)</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--yellow)">
+      <span class="ii">📣</span>
+      <div>
+        <strong>모델 모집 공고 + 인플루언서 DM — 04/15 시작</strong>
+        <div class="insight-sub"><ul>
+          <li>비용 50만원 · 전문의, 물리치료사, 산후조리원 종사자 모집 중</li>
+          <li>인플루언서 DM 콜드 콜 — 금요일 진행 예정</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--red)">
+      <span class="ii">❌</span>
+      <div>
+        <strong>홍경진 원장 — 스케줄 조정 필요, 확정 어려움</strong>
+        <div class="insight-sub"><p>확정된 내용 전달 어렵고 스케줄 조정 필요 · 대안 루트 병행</p></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--border2)">
+      <span class="ii">⛔</span>
+      <div>
+        <strong>MD 허브팀 — 가능성 0%, 지속 컨텍 중</strong>
+        <div class="insight-sub"><p>현재까지 성사 가능성 없음 · 지속 접촉 유지</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- SESSION · 애로사항 & 추가 회의       -->
+<!-- ══════════════════════════════════════ -->
+<div class="session-divider">
+  <div class="session-divider-inner">
+    <div class="session-divider-badge">기타 <span>·</span> <span>애로사항 &amp; 추가 회의</span></div>
+    <div class="session-divider-title">애로사항 &amp; <em>추가 회의 내용</em></div>
+    <div class="session-divider-desc">리소스 현황 · 협업 진행 사항 · 5월 변경 예정 내용</div>
+  </div>
+</div>
+
+<span id="sec-05"></span>
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">애로사항 &amp; 추가 회의 내용</span>
+  </div>
+
+  <div class="sub-label">리소스 &amp; 애로사항</div>
+  <div class="insight-list">
+    <div class="insight-item" style="--ic:#9333ea">
+      <span class="ii">🎬</span>
+      <div>
+        <strong>골반마사지기 — 촬영 3회 필요 / 4월 집중 편성</strong>
+        <div class="insight-sub"><ul>
+          <li>① 고효율 소재 벤치마킹 촬영</li>
+          <li>② 산후관리 관련 촬영</li>
+          <li>③ 골반통증·교정 촬영</li>
+          <li>4월은 골반마사지기 기획·제작 위주로 리소스 집중 / 소스 추가 수급 시 베리에이션 증가 가능</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--accent)">
+      <span class="ii">🤝</span>
+      <div>
+        <strong>발편한케어·허리편한케어 콘텐츠 — 2팀·BM팀 협업</strong>
+        <div class="insight-sub"><ul>
+          <li>4월 콘텐츠는 2팀·BM팀 4월 계획안에서 활용 예정</li>
+          <li>2팀·BM팀과 협업 방식 이번 주부터 본격 디벨롭 예정</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="insight-item" style="--ic:var(--yellow)">
+      <span class="ii">📉</span>
+      <div>
+        <strong>데이터 기준 — ROI vs ROAS 테스트 진행 중</strong>
+        <div class="insight-sub"><p>마케팅 3팀 내부에서 ROI 기준 vs ROAS 기준 성과 측정 방식 비교 테스트 중</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-label">추가 회의 내용</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="background:var(--surface2);border-bottom:1px solid var(--border);padding:12px 16px">
+        <div style="font-size:12px;font-weight:600;color:var(--text)">페이지 전환 &amp; 상세페이지 분석</div>
+      </div>
+      <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--pillow);margin-top:2px">→</span><span>V2로 매출·성과 달성 후 V1 단독 소프트 랜딩 — 시간이 걸리나 문제없음</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--pillow);margin-top:2px">→</span><span>새로운 시도 의견 → 희재님과 논의 후 결정</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--pillow);margin-top:2px">→</span><span>네이밍·명칭 개선 → <strong>CX팀 감수</strong></span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--pillow);margin-top:2px">→</span><span>상세페이지 분석 툴: 클라리티 / 개선 방향 정해서 진행</span></div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <div style="background:var(--surface2);border-bottom:1px solid var(--border);padding:12px 16px">
+        <div style="font-size:12px;font-weight:600;color:var(--text)">5월 변경 사항 &amp; 보고서</div>
+      </div>
+      <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--yellow);margin-top:2px">→</span><span>스마트스토어 분리 예정 — 브랜드 광고 / 신제품 런칭 기간 의견 전달</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--yellow);margin-top:2px">→</span><span>5월 목표 기존 대비 90% 수준으로 설정될 것으로 예상</span></div>
+        <div style="font-size:12px;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--yellow);margin-top:2px">→</span><span>보고서 포맷 전달받기</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main-content -->
+</div><!-- /page-body -->
+
+<button id="edit-toggle" onclick="toggleEdit()">✏️ 편집 모드</button>
+<button id="save-btn" onclick="saveHTML()">💾 저장</button>
+<div id="save-toast"></div>
+
+<script>
+var editOn = false;
+function toggleEdit() {
+  editOn = !editOn;
+  var btn = document.getElementById('edit-toggle');
+  btn.textContent = editOn ? '✅ 편집 중' : '✏️ 편집 모드';
+  btn.classList.toggle('on', editOn);
+  document.querySelectorAll('.check-label,.check-sub,.insight-item > div > strong,.notice-box,.inner-block-title').forEach(function(el){
+    el.contentEditable = editOn ? 'true' : 'false';
+  });
+}
+function updateCheckRow(cid, val) {
+  var row = document.getElementById(cid);
+  if (!row) return;
+  row.classList.remove('done','doing','todo');
+  row.classList.add(val);
+  var icon = row.querySelector('.check-icon');
+  if (icon) icon.textContent = {'done':'✅','doing':'🔄','todo':'⏳'}[val] || '⏳';
+  var sel = row.querySelector('.cr-status-select');
+  if (sel) { sel.className = 'cr-status-select s-' + val; Array.from(sel.options).forEach(function(o){ o.selected = (o.value === val); }); }
+}
+function saveHTML() {
+  var html = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = '마케팅3팀_4월3주차_주간보고.html';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  var toast = document.getElementById('save-toast');
+  toast.textContent = '✅ 저장 완료'; toast.style.display = 'block';
+  setTimeout(function(){ toast.style.display = 'none'; }, 3000);
+}
+</script>
+</body></html>
